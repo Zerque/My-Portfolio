@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zacchaeus Opondo - Product Manager Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            animation: fadeInDown 0.8s;
+        }
+        
+        header p {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .contact-links a:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        .section {
+            background: white;
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: fadeIn 0.6s;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card h3 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card p {
+            font-size: 1.1em;
+        }
+        
+        .project {
+            margin: 30px 0;
+            padding: 25px;
+            border-left: 4px solid #667eea;
+            background: #f9f9f9;
+            transition: all 0.3s;
+        }
+        
+        .project:hover {
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .project h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .project-meta {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        .project ul {
+            margin-left: 20px;
+            margin-top: 15px;
+        }
+        
+        .project ul li {
+            margin: 8px 0;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .skill-category {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .skill-category:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .skill-category h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .skill-category:hover h4 {
+            color: white;
+        }
+        
+        .skill-category ul {
+            list-style: none;
+        }
+        
+        .skill-category li {
+            padding: 5px 0;
+            color: #555;
+        }
+        
+        .skill-category:hover li {
+            color: white;
+        }
+        
+        .skill-category li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .skill-category:hover li:before {
+            color: white;
+        }
+        
+        .markets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .market-tag {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .market-tag:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body ng-app="portfolioApp" ng-controller="MainController">
+    <header>
+        <div class="container">
+            <h1>{{profile.name}}</h1>
+            <p>{{profile.title}}</p>
+            <p style="font-size: 1em; opacity: 0.9;">{{profile.tagline}}</p>
+            <div class="contact-links">
+                <a ng-href="mailto:{{profile.email}}">📧 Email</a>
+                <a ng-href="tel:{{profile.phone}}">📱 {{profile.phone}}</a>
+                <a ng-href="{{profile.linkedin}}" target="_blank">💼 LinkedIn</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="section">
+            <h2>About Me</h2>
+            <p>{{profile.about}}</p>
+        </div>
+
+        <div class="section">
+            <h2>Impact at a Glance</h2>
+            <div class="stats">
+                <div class="stat-card" ng-repeat="stat in stats">
+                    <h3>{{stat.value}}</h3>
+                    <p>{{stat.label}}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Key Projects & Achievements</h2>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn" 
+                        ng-class="{active: currentFilter === 'all'}"
+                        ng-click="filterProjects('all')">All Projects</button>
+                <button class="filter-btn" 
+                        ng-class="{active: currentFilter === 'product'}"
+                        ng-click="filterProjects('product')">Product Development</button>
+                <button class="filter-btn" 
+                        ng-class="{active: currentFilter === 'expansion'}"
+                        ng-click="filterProjects('expansion')">Market Expansion</button>
+                <button class="filter-btn" 
+                        ng-class="{active: currentFilter === 'growth'}"
+                        ng-click="filterProjects('growth')">Business Growth</button>
+            </div>
+            
+            <div class="project" ng-repeat="project in filteredProjects">
+                <h3>{{project.title}}</h3>
+                <div class="project-meta">{{project.company}} | {{project.period}} | {{project.role}}</div>
+                <p><strong>Challenge:</strong> {{project.challenge}}</p>
+                <p><strong>Solution:</strong> {{project.solution}}</p>
+                <ul>
+                    <li ng-repeat="achievement in project.achievements">{{achievement}}</li>
+                </ul>
+                <p><strong>Impact:</strong> {{project.impact}}</p>
+                <div class="markets" ng-if="project.markets">
+                    <span class="market-tag" ng-repeat="market in project.markets">{{market}}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-category" ng-repeat="category in skills">
+                    <h4>{{category.name}}</h4>
+                    <ul>
+                        <li ng-repeat="skill in category.items">{{skill}}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Education & Certifications</h2>
+            <div class="project" ng-repeat="edu in education">
+                <h3>{{edu.degree}}</h3>
+                <div class="project-meta">{{edu.institution}} | {{edu.year}}</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Previous Experience</h2>
+            <div class="project" ng-repeat="exp in previousExperience">
+                <h3>{{exp.title}}</h3>
+                <div class="project-meta">{{exp.location}} | {{exp.period}}</div>
+                <ul>
+                    <li ng-repeat="achievement in exp.achievements">{{achievement}}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 {{profile.name}} | Product Manager Portfolio</p>
+            <p style="margin-top: 10px;">Available for Product Management opportunities across African markets</p>
+        </div>
+    </footer>
+
+    <script>
+        angular.module('portfolioApp', [])
+            .controller('MainController', ['$scope', function($scope) {
+                $scope.profile = {
+                    name: 'Zacchaeus Opondo',
+                    title: 'Product Manager | Scrum Master',
+                    tagline: 'Driving Product Innovation Across African Markets',
+                    email: 'zac.opondo@gmail.com',
+                    phone: '+254 738 949 848',
+                    linkedin: 'https://www.linkedin.com/in/zacch-m-copondo-14992022',
+                    about: 'Experienced Product Manager with 3+ years of hands-on experience in Product Management, Scrum, and Agile methodologies. Proven track record of collaborating with 7+ cross-functional teams to define product roadmaps, conduct in-depth market research, and drive the development and launch of impactful software features across multiple African markets.'
+                };
+
+                $scope.stats = [
+                    { value: '3,000+', label: 'Schools Onboarded' },
+                    { value: '$200K', label: 'First Year Revenue Generated' },
+                    { value: '7', label: 'African Markets Expanded To' },
+                    { value: '60%', label: 'Customer Base Growth' }
+                ];
+
+                $scope.projects = [
+                    {
+                        title: 'Junior Secondary School System Launch',
+                        company: 'Zeraki',
+                        period: '2023-2024',
+                        role: 'Product Lead',
+                        category: 'product',
+                        challenge: "Kenya's new education curriculum (CBC) required a completely new system for Junior Secondary Schools with no existing solutions in the market.",
+                        solution: 'Led end-to-end product design, development, and launch of a comprehensive Junior Secondary School management system.',
+                        achievements: [
+                            'Market Research: Conducted extensive user research with 50+ schools to understand CBC requirements and pain points',
+                            'Cross-functional Leadership: Coordinated with engineering, design, sales, and customer success teams throughout the product lifecycle',
+                            'Agile Development: Managed sprints using Scrum methodology, ensuring timely delivery of features',
+                            'Quality Assurance: Performed comprehensive QA testing and ran beta programs with pilot schools'
+                        ],
+                        impact: 'Generated USD 200,000 in revenue within the first year and became a key differentiator in the market'
+                    },
+                    {
+                        title: 'Pan-African Market Expansion',
+                        company: 'Zeraki',
+                        period: '2022-2024',
+                        role: 'Product & Localization Lead',
+                        category: 'expansion',
+                        challenge: "Expand Zeraki's product across diverse African markets with different education systems, languages, and regulatory requirements.",
+                        solution: 'Directed product localization and expansion strategy across seven African countries.',
+                        achievements: [
+                            'Market Analysis: Conducted market research in each target country to understand local education systems and requirements',
+                            'Product Localization: Led localization efforts including curriculum alignment, language support, and feature adaptation',
+                            'Stakeholder Management: Worked with country teams, regulatory bodies, and local partners to ensure compliance and market fit',
+                            'Go-to-Market: Developed market entry strategies and supported sales teams during rollout'
+                        ],
+                        impact: 'Successfully expanded product to 7 African markets',
+                        markets: ['🇬🇭 Ghana', '🇿🇦 South Africa', '🇿🇲 Zambia', '🇿🇼 Zimbabwe', '🇨🇮 Côte d\'Ivoire', '🇸🇳 Senegal', '🇬🇳 Guinea']
+                    },
+                    {
+                        title: 'Customer Feedback & Engagement System',
+                        company: 'Zeraki',
+                        period: '2022-Present',
+                        role: 'Product Manager',
+                        category: 'product',
+                        challenge: 'Limited structured feedback mechanisms leading to delayed response to customer needs and unclear product priorities.',
+                        solution: 'Designed and implemented multi-channel customer feedback system.',
+                        achievements: [
+                            'Multi-Channel Approach: Created feedback loops through WhatsApp, phone calls, and in-app feedback tools',
+                            'Data Analysis: Analyzed customer feedback to identify patterns and prioritize product improvements',
+                            'Stakeholder Communication: Translated customer insights into actionable product requirements for development teams',
+                            'User Training: Conducted training sessions for schools on new features and system usage'
+                        ],
+                        impact: 'Enhanced product-market fit, improved user satisfaction, and informed data-driven product decisions'
+                    },
+                    {
+                        title: 'Rapid Customer Acquisition - Nairobi',
+                        company: 'Zeraki',
+                        period: '2023',
+                        role: 'Product & Business Development Support',
+                        category: 'growth',
+                        challenge: 'Aggressive growth targets in Nairobi market requiring rapid customer acquisition during product rollout.',
+                        solution: 'Provided product support to business development team during critical growth phase.',
+                        achievements: [
+                            'Product Demonstrations: Conducted product demos for prospective clients',
+                            'Customer Onboarding: Streamlined onboarding processes to reduce time-to-value',
+                            'Feedback Integration: Rapidly incorporated customer feedback during rollout phase',
+                            'Sales Enablement: Trained sales team on product features and positioning'
+                        ],
+                        impact: 'Contributed to 60% increase in customer base during product rollout phases'
+                    }
+                ];
+
+                $scope.currentFilter = 'all';
+                $scope.filteredProjects = $scope.projects;
+
+                $scope.filterProjects = function(category) {
+                    $scope.currentFilter = category;
+                    if (category === 'all') {
+                        $scope.filteredProjects = $scope.projects;
+                    } else {
+                        $scope.filteredProjects = $scope.projects.filter(function(project) {
+                            return project.category === category;
+                        });
+                    }
+                };
+
+                $scope.skills = [
+                    {
+                        name: 'Product Management',
+                        items: ['Product Strategy & Roadmapping', 'User Research & Analysis', 'Market Research', 'Product Lifecycle Management', 'Feature Prioritization']
+                    },
+                    {
+                        name: 'Agile & Methodologies',
+                        items: ['Scrum Master', 'SAFe Agile', 'Sprint Planning', 'MS Teams & ClickUp', 'Quality Assurance']
+                    },
+                    {
+                        name: 'Business Skills',
+                        items: ['Business Development', 'Market Analysis', 'Stakeholder Management', 'Risk Assessment', 'Data-Driven Decisions']
+                    },
+                    {
+                        name: 'Leadership',
+                        items: ['Cross-Functional Teams', 'Communication & Negotiation', 'Team Collaboration', 'Critical Thinking', 'Problem Solving']
+                    }
+                ];
+
+                $scope.education = [
+                    {
+                        degree: 'Enterprise Product Management Fundamentals',
+                        institution: 'Microsoft',
+                        year: '2025'
+                    },
+                    {
+                        degree: 'Product Management Course',
+                        institution: 'Udemy',
+                        year: '2023'
+                    },
+                    {
+                        degree: 'Bachelor of Education (Arts)',
+                        institution: 'Laikipia University, Kenya',
+                        year: '2014'
+                    }
+                ];
+
+                $scope.previousExperience = [
+                    {
+                        title: 'Teacher & ICT Administrator',
+                        location: 'Multiple Schools',
+                        period: '2014-2022',
+                        achievements: [
+                            'Supervised student project that ranked 3rd nationally in Strathmore "Kids Can Code" Challenge',
+                            'Led development and deployment of E-learning platform for remote learning',
+                            'Served as National Examinations Examiner',
+                            'Head of English Department with proven track record in improving student outcomes'
+                        ]
+                    }
+                ];
+            }]);
+    </script>
+</body>
+</html>
